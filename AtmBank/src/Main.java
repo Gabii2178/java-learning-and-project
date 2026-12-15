@@ -6,24 +6,15 @@ public class Main {
         int choice = 0;
 
         BankAccount account = null;
+        ATMMenu menu = new ATMMenu(input);
 
         do {
-            System.out.println("\n======= WELCOME TO JAVA ATM BANK =======");
-            System.out.println("1. Create account");
-            System.out.println("2. Check Balance");
-            System.out.println("3. Deposit Money");
-            System.out.println("4. Withdraw Money");
-            System.out.println("5. Transfer Money");
-            System.out.println("6. Check Transaction History");
-            System.out.println("7. Exit");
-            System.out.print("\nEnter your choice: ");
-
             if(!input.hasNextInt()){
                 System.out.println("Invalid type of information or choice");
                 input.next();
                 continue;
             }
-            choice = input.nextInt();
+            choice = menu.displayMenu();
 
             if (choice == 7) {
                 System.out.println("Exiting Atm: Goodbye");
